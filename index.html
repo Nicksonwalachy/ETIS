@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETIS | Executive Team Interaction System</title>
+    <link href="styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-screen" class="active-screen">
+        <div class="login-box">
+            <h1>ETIS</h1>
+            <p>Sistema de Inteligência Executiva</p>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email Corporativo" required>
+                <input type="password" id="password" placeholder="Senha" required>
+                <button type="submit">Acessar Sistema</button>
+            </form>
+            <div id="login-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <div id="app-screen" class="hidden">
+        
+        <nav class="sidebar">
+            <div class="brand">ETIS</div>
+            <div class="user-info">
+                <span id="user-name">Carregando...</span>
+                <small id="user-role">...</small>
+            </div>
+            <ul class="menu">
+                <li onclick="app.navTo('intro')" class="active">Introdução</li>
+                <li onclick="app.navTo('cap1')">1. Estilo Comunicação</li>
+                <li onclick="app.navTo('cap2')">2. Avaliação 360º</li>
+                <li onclick="app.navTo('cap3')">3. Diagnóstico 3C's</li>
+                <li onclick="app.navTo('cap4')">4. Posicionamento</li>
+                <li onclick="app.navTo('conclusao')">Conclusão</li>
+            </ul>
+            <button onclick="auth.logout()" class="btn-logout">Sair</button>
+        </nav>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="context-title" id="page-title">Introdução</div>
+                <div class="collab-selector">
+                    <label>Colaborador:</label>
+                    <select id="collab-select">
+                        <option value="">Selecione um colaborador...</option>
+                        </select>
+                    <button id="btn-new-collab" class="btn-small admin-only" onclick="ui.modalNewCollab()">+ Novo</button>
+                </div>
+            </header>
+
+            <div id="dynamic-content">
+                </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
